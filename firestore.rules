@@ -1,0 +1,130 @@
+rules_version = '2';
+// Regras de segurança do Multiverso Fundido.
+// Cole este arquivo inteiro em: Firebase > Firestore Database > Regras > Publicar.
+// Tudo aqui é checado no servidor: mexer no código do site não passa por cima.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    // Mestres: lista de IDs no documento config/mestres (campo "uids").
+    // Esse documento só pode ser mudado pelo painel do Firebase.
+    function mestre() {
+      return logado()
+        && exists(/databases/$(database)/documents/config/mestres)
+        && request.auth.uid in get(/databases/$(database)/documents/config/mestres).data.uids;
+    }
+
+    function texto(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    function numero(v, min, max) {
+      return v is int && v >= min && v <= max;
+    }
+
+    function opcionalNumero(v, min, max) {
+      return v == null || numero(v, min, max);
+    }
+
+    function atributos(a, minimo, maximo) {
+      return a is map && a.keys().hasOnly(['FOR','AGI','RES','POD','INT','CAR'])
+        && a.keys().hasAll(['FOR','AGI','RES','POD','INT','CAR'])
+        && numero(a.FOR, minimo, maximo) && numero(a.AGI, minimo, maximo) && numero(a.RES, minimo, maximo)
+        && numero(a.POD, minimo, maximo) && numero(a.INT, minimo, maximo) && numero(a.CAR, minimo, maximo);
+    }
+
+    function fichaValida(d) {
+      return d.keys().hasOnly(['nome','tipo','origens','faccao','conceito','tracos','habs','fraq','hist',
+                               'nivel','xp','bonus','maes','attrs','treinos','hp','en','vit','der',
+                               'ultTreino','aprovado','upd','criado','treinoAt'])
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 60
+        && d.tipo in ['Puro','Fusão','Mistureba']
+        && d.faccao in ['Independente','Ordem dos Puros','Coletivo Caos','Guilda dos Mesclados','Os Neutros']
+        && texto(d.origens, 120) && texto(d.conceito, 200) && texto(d.tracos, 600)
+        && texto(d.habs, 1200) && d.fraq is string && d.fraq.size() > 0 && d.fraq.size() <= 300
+        && texto(d.hist, 1500)
+        && numero(d.nivel, 1, 100) && numero(d.xp, 0, 100000)
+        && numero(d.bonus, 0, 1000) && numero(d.maes, 0, 1000)
+        && numero(d.vit, 0, 100000) && numero(d.der, 0, 100000)
+        && opcionalNumero(d.hp, 0, 100000) && opcionalNumero(d.en, 0, 100000)
+        && d.aprovado is bool
+        && d.get('ultTreino', '') is string && d.get('ultTreino', '').size() <= 10
+        && (d.get('treinoAt', null) == null || d.get('treinoAt', null) is timestamp)
+        // Teto de atributo: 10 + nível x 2
+        && atributos(d.attrs, 0, 10 + d.nivel * 2)
+        && atributos(d.treinos, 0, 5);
+    }
+
+    function novo() { return request.resource.data; }
+    function antigo() { return resource.data; }
+
+    // O jogador não se aprova. Se mudar o personagem, a ficha volta para aprovação.
+    function aprovacaoOk() {
+      return (novo().aprovado == antigo().aprovado || novo().aprovado == false)
+        && (novo().aprovado == false
+            || !novo().diff(antigo()).affectedKeys().hasAny(['nome','tipo','origens','tracos','habs','fraq']));
+    }
+
+    // Treino: 1 a cada 20 horas, com o horário do próprio servidor.
+    function treinoOk() {
+      return novo().treinos == antigo().treinos
+        ? novo().get('treinoAt', null) == antigo().get('treinoAt', null)
+        : (novo().get('treinoAt', null) == request.time
+           && (antigo().get('treinoAt', null) == null
+               || request.time > antigo().treinoAt + duration.value(20, 'h')));
+    }
+
+    // Configuração: todos logados leem, ninguém escreve pelo site.
+    match /config/{doc} {
+      allow read: if logado();
+      allow write: if false;
+    }
+
+    // Fichas: uma por jogador, no ID da própria conta.
+    match /chars/{uid} {
+      allow read: if logado();
+
+      // Ficha nasce zerada: nível 1, 0 XP, todos os atributos em 10 e sem aprovação.
+      allow create: if logado() && request.auth.uid == uid
+        && fichaValida(novo())
+        && novo().aprovado == false
+        && novo().nivel == 1 && novo().xp == 0
+        && novo().bonus == 0 && novo().maes == 0
+        && atributos(novo().attrs, 10, 10)
+        && atributos(novo().treinos, 0, 0)
+        && novo().get('treinoAt', null) == null;
+
+      // Mestre edita qualquer ficha (dentro do formato válido).
+      // Jogador edita só a dele, sem se aprovar, sem pular mais de 1 nível por vez
+      // e respeitando o intervalo de treino.
+      allow update: if fichaValida(novo()) && (
+        mestre() || (
+          request.auth.uid == uid
+          && aprovacaoOk()
+          && novo().nivel <= antigo().nivel + 1
+          && novo().nivel >= antigo().nivel
+          && treinoOk()
+        )
+      );
+
+      allow delete: if mestre() || (logado() && request.auth.uid == uid);
+    }
+
+    // Rolagens: cada um grava só as próprias, no máximo 20.
+    match /rolls/{uid} {
+      allow read: if logado();
+      allow write: if logado() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['list'])
+        && request.resource.data.list is list
+        && request.resource.data.list.size() <= 20;
+    }
+
+    // Todo o resto é proibido.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

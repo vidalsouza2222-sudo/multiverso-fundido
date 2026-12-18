@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiverso Fundido — Registro</title>
+<meta name="description" content="Registro de personagens, rolador de dados e livro de regras do RPG Multiverso Fundido.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a1d;--p1:#17132e;--p2:#211b42;--ln:#342c63;--mag:#ff2e88;--cy:#22d3ee;--ye:#ffd23f;--li:#a3e635;--ink:#ece9ff;--mu:#a9a3d6;--bad:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 60% 40% at 100% 0,rgba(255,46,136,.18),transparent 70%),radial-gradient(ellipse 50% 40% at 0 100%,rgba(34,211,238,.13),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--p2);border:1px solid var(--ln);font-weight:600}
+button:hover{border-color:var(--mu)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+.ghost{background:transparent}
+input,select,textarea{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mu);font-weight:600;margin-bottom:4px}
+h1,h2,h3{margin:0;font-weight:400}
+.disp{font-family:Bangers,Impact,sans-serif;letter-spacing:.04em}
+.cond{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:800;letter-spacing:.04em}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px max(16px,calc(50% - 620px));border-bottom:1px solid var(--ln);background:rgba(12,10,29,.7)}
+header h1{font-family:Bangers,Impact,sans-serif;font-size:clamp(32px,5vw,46px);line-height:1;letter-spacing:.04em;text-shadow:3px 3px 0 var(--mag),6px 6px 0 rgba(34,211,238,.5)}
+header p{margin:0;color:var(--mu);font-size:14px}
+.pill{margin-left:auto;font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--mu)}
+.pill.on{border-color:var(--li);color:var(--li)}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;padding:20px max(16px,calc(50% - 620px)) 40px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.card+.card{margin-top:16px}
+.sec{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;color:var(--ye);margin:0 0 10px}
+.muted{color:var(--mu)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* sheet head */
+.head{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;justify-content:space-between}
+.head h2{font-family:Bangers,Impact,sans-serif;font-size:clamp(34px,5vw,50px);line-height:1.02;letter-spacing:.03em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--p2);border:1px solid var(--ln)}
+.tag.ok{border-color:var(--li);color:var(--li)}
+.tag.wait{border-color:var(--ye);color:var(--ye)}
+.concept{color:var(--mu);margin:8px 0 0;max-width:70ch}
+
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:640px){.bars{grid-template-columns:minmax(0,1fr)}}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline}
+.bar .k{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px}
+.bar .v{font-family:Bangers,sans-serif;font-size:24px}
+.track{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);overflow:hidden;margin:4px 0 8px}
+.fill{height:100%;border-radius:99px;transition:width .3s}
+.bar .row button{min-height:36px;padding:0 10px;font-size:14px;flex:1}
+
+/* attributes */
+.attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.attrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.at{background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px;display:grid;gap:6px;text-align:center}
+.at .ab{font-family:Bangers,sans-serif;font-size:28px;line-height:1}
+.at .nm{font-size:13px;color:var(--mu);font-weight:600}
+.at .val{font-family:Bangers,sans-serif;font-size:22px}
+.at .val small{font-family:Inter;font-size:14px;color:var(--mu);margin-left:4px}
+.at .roll{background:var(--bg);font-size:14px}
+.at .sub{display:flex;gap:6px;justify-content:center;align-items:center}
+.at .sub button{min-height:36px;min-width:36px;padding:0 8px;font-size:13px}
+.dots{font-size:12px;color:var(--mu);letter-spacing:2px}
+.free{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--ye);color:var(--ye);font-weight:600}
+
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.act{display:grid;text-align:left;padding:10px 12px;gap:2px;background:var(--p2)}
+.act b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:800}
+.act span{font-size:13px;color:var(--mu);font-weight:500}
+.custom{display:flex;gap:8px;margin-top:10px}
+.custom input{flex:1}
+
+.xpb{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.xpb button{font-size:14px}
+.xpb button.l{color:var(--mu)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.notes{grid-template-columns:minmax(0,1fr)}}
+.note h4{margin:0 0 4px;font-size:13px;color:var(--mu)}
+.note p{margin:0;white-space:pre-wrap}
+
+/* dice tray */
+.tray{text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#2a1150,var(--p1) 60%)}
+.tray .lbl{font-weight:600;color:var(--mu);min-height:24px}
+.big{font-family:Bangers,sans-serif;font-size:96px;line-height:1;margin:6px 0;color:#fff;text-shadow:4px 4px 0 var(--mag),8px 8px 0 rgba(34,211,238,.45)}
+.big.crit{color:var(--ye)}
+.big.fail{color:var(--bad)}
+.det{font-size:14px;color:var(--mu);min-height:22px}
+.flag{display:inline-block;margin-top:6px;font-family:Bangers,sans-serif;font-size:20px;letter-spacing:.05em}
+.d20{width:84px;height:84px;margin:0 auto}
+@keyframes spin{from{transform:rotate(0) scale(.7)}to{transform:rotate(360deg) scale(1)}}
+.spin{animation:spin .35s ease-out}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.fill{transition:none}}
+.copy{margin-top:10px;width:100%}
+
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto}
+.feed li{background:var(--p2);border-radius:10px;padding:8px 10px;font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.feed .who{font-weight:700}
+.feed .tot{font-family:Bangers,sans-serif;font-size:24px;grid-row:span 2;align-self:center}
+.feed .w{color:var(--mu);font-size:13px}
+
+.roster{display:grid;gap:8px}
+.ro{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;background:var(--p2)}
+.ro .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ro .l{font-family:Bangers,sans-serif;font-size:18px;color:var(--cy);flex:none}
+.ro.cur{border-color:var(--mag)}
+
+.empty{text-align:center;padding:40px 16px}
+.empty h2{font-family:Bangers,sans-serif;font-size:40px;margin-bottom:8px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,4,15,.75);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:20}
+.modal.open{display:flex}
+.modal .card{width:min(720px,100%)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg .full{grid-column:1/-1}
+@media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ye);color:#1a1200;font-weight:700;padding:12px 18px;border-radius:12px;z-index:30;display:none;max-width:90vw}
+.toast.show{display:block}
+.warn{color:var(--ye);font-size:14px;margin-top:8px}
+
+/* tabs + rulebook */
+.tabs{display:flex;gap:8px;width:100%;order:3}
+.tabs a{flex:1;max-width:220px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--p1);min-height:44px}
+.tabs a.on{background:var(--mag);border-color:var(--mag);color:#fff}
+[hidden]{display:none!important}
+.book{padding:20px max(16px,calc(50% - 620px)) 48px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc a{flex:none;color:var(--cy);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border:1px solid var(--ln);border-radius:99px;background:var(--p1)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}}
+.ch{scroll-margin-top:70px;margin-top:28px}
+.ch>h2{font-family:Bangers,Impact,sans-serif;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:.03em;text-shadow:3px 3px 0 var(--mag),6px 6px 0 rgba(34,211,238,.4);margin-bottom:6px}
+.ch>h2 span{color:transparent;-webkit-text-stroke:1.5px var(--mag);text-shadow:none;margin-right:10px}
+.lead{font-size:18px;font-weight:500;border-left:3px solid var(--ye);padding-left:14px;margin:8px 0 16px;max-width:75ch}
+.ch h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--ye);margin:22px 0 8px}
+.ch p,.ch li{max-width:75ch}
+.ch li{margin-bottom:6px}
+.ch li::marker{color:var(--mag);font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.bx{background:var(--p1);border:1px solid var(--ln);border-top:3px solid var(--c,var(--mag));border-radius:14px;padding:14px 16px}
+.bx h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:19px}
+.bx p{margin:0 0 6px}
+.bx .k{color:var(--ye);font-weight:700}
+.call{background:linear-gradient(135deg,rgba(255,46,136,.16),rgba(34,211,238,.1));border:1px solid rgba(255,46,136,.5);border-radius:14px;padding:14px 18px;margin:14px 0;max-width:820px}
+.call b.t{display:block;font-family:Bangers,sans-serif;font-size:22px;letter-spacing:.04em;color:var(--ye)}
+.fx{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(22px,4vw,30px);text-align:center}
+.fx span{color:var(--cy)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--p1);border:1px solid var(--ln);border-radius:12px;overflow:hidden;font-size:15px;margin:8px 0 12px}
+.t th{background:var(--mag);color:#fff;text-align:left;padding:9px 12px;font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700}
+.t td{padding:9px 12px;border-top:1px solid var(--ln);vertical-align:top}
+.t td:first-child{font-weight:600}
+.ladder{display:flex;gap:8px;align-items:flex-end;height:230px;margin:10px 0}
+.rung{flex:1;border-radius:12px 12px 4px 4px;padding:10px;font-size:13px;line-height:1.35;overflow:hidden}
+.rung b{display:block;font-family:Bangers,sans-serif;font-size:clamp(15px,2.4vw,22px);font-weight:400;letter-spacing:.03em}
+@media(max-width:600px){.ladder{flex-direction:column;height:auto;align-items:stretch}.rung{height:auto!important}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--mu);font-weight:600}}
+pre.cp{background:#07060f;border:1px solid var(--ln);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.45;margin:0}
+
+/* ---- melhorias ---- */
+a{color:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);text-decoration:none;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font:500 14px Inter,sans-serif;color:var(--mu);margin:6px 0 0}
+.sec .hint{display:inline;margin:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu);margin-bottom:10px;cursor:pointer}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--mag)}
+.dot-w{color:var(--ye);font-size:11px;vertical-align:middle}
+.danger{color:var(--bad);border-color:rgba(255,90,90,.5)}
+.sub-h{margin:16px 0 8px;font:800 16px "Barlow Condensed",sans-serif;color:var(--cy)}
+.act.hab{border-color:rgba(34,211,238,.45)}
+.custom{align-items:flex-end;flex-wrap:wrap}
+.custom label{font-size:13px}
+.vs{margin-top:12px;text-align:left}
+.vs input{text-align:center}
+.flag{display:block}
+#copyBox{margin-top:8px;min-height:90px}
+.toast{display:none;align-items:center;gap:12px}
+.toast.show{display:flex}
+.toast button{min-height:36px;background:#1a1200;color:var(--ye);border:0}
+.hero-mini .hero-art{width:min(220px,60%);margin:0 auto 4px}
+.hero-art svg{width:100%;height:auto;display:block}
+.book-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:12px}
+.book-hero h2{font-family:Bangers,Impact,sans-serif;font-size:clamp(40px,7vw,72px);line-height:.95;letter-spacing:.03em;text-shadow:4px 4px 0 var(--mag),8px 8px 0 rgba(34,211,238,.45)}
+.book-hero p{font-size:18px;color:var(--mu);max-width:52ch}
+@media(max-width:700px){.book-hero{grid-template-columns:minmax(0,1fr)}.book-hero .hero-art{max-width:240px;margin:0 auto;order:-1}}
+.tabs{flex-wrap:wrap}
+.tabs a{max-width:200px}
+@media(max-width:520px){.tabs a{padding:10px 8px;font-size:14px}}
+/* barra do resultado no celular */
+.rbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:15;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:#1d1640;border:1px solid var(--mag);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.rbar[hidden]{display:none!important}
+.rb-go{flex:1;display:grid;text-align:left;background:none;border:0;padding:0;min-height:44px;gap:0}
+.rb-go span:first-child{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rbF{font-size:12px;color:var(--ye);font-weight:600}
+#rbN{font-family:Bangers,sans-serif;font-size:40px;line-height:1;font-weight:400}
+@media(min-width:901px){.rbar{display:none!important}}
+@media(max-width:900px){body{padding-bottom:96px}}
+/* ranking */
+.rk-title{font-size:clamp(34px,6vw,56px);line-height:1;text-shadow:3px 3px 0 var(--mag),6px 6px 0 rgba(34,211,238,.4)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:18px 0}
+.pd{border-radius:16px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,.14);display:grid;gap:4px}
+.pd .pos{font-family:Bangers,sans-serif;font-size:40px;line-height:1}
+.pd .nm{font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .meta{font-size:13px;opacity:.85}
+.pd.p1{background:linear-gradient(180deg,#f59e0b,#92400e);color:#1a1200;min-height:190px;order:2}
+.pd.p2{background:linear-gradient(180deg,#64748b,#1e293b);min-height:160px;order:1}
+.pd.p3{background:linear-gradient(180deg,#c2410c,#431407);min-height:140px;order:3}
+@media(max-width:560px){.podium{grid-template-columns:minmax(0,1fr)}.pd{min-height:0!important;order:0!important}}
+.rk{margin:0;border:0;border-radius:0}
+.rk td,.rk th{white-space:nowrap}
+.rk td:nth-child(2){white-space:normal;min-width:160px}
+.rk tr.meu td{background:rgba(255,46,136,.12)}
+.rk .pos{font-family:Bangers,sans-serif;font-size:20px;color:var(--cy)}
+.rk button{min-height:36px;padding:0 10px;background:none;border:0;color:var(--ink);font-weight:700;text-align:left}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Multiverso Fundido</h1>
+    <p>Registro de personagens e rolagens</p>
+  </div>
+  <span class="pill" id="status">Conectando…</span>
+  <div class="row" id="authBox"><button class="pri" id="loginBtn" hidden>Entrar com Google</button><button class="ghost" id="idBtn" hidden title="Copia seu ID, usado para cadastrar o mestre">Copiar meu ID</button><button class="ghost" id="logoutBtn" hidden>Sair</button></div>
+  <nav class="tabs" aria-label="Seções"><a href="#fichas" id="tFichas" class="on">Fichas e rolagens</a><a href="#ranking" id="tRank">Top 100</a><a href="#livro" id="tLivro">Livro de regras</a></nav>
+</header>
+
+<div class="book" id="livro" hidden>
+  <div class="book-hero"><div><h2>Livro de regras</h2><p>Tudo o que você precisa para criar sua fusão, lutar, treinar e subir de patente na Terra Remix.</p></div><div class="hero-art" data-art></div></div>
+  <nav class="toc" aria-label="Capítulos">
+    <a href="#lore">Lore</a><a href="#criacao">Criação</a><a href="#atributos">Atributos</a><a href="#combate">Combate</a><a href="#progressao">Progressão</a><a href="#regras">Regras do servidor</a><a href="#ficha-modelo">Ficha modelo</a>
+  </nav>
+  <div class="call" style="margin-top:8px"><b class="t">A regra de ouro</b>O tema é livre, o poder não. Todo personagem nasce no nível 1 com os mesmos números. O que separa um Fragmento de uma Singularidade é treino, luta e boas ideias.</div>
+
+  <section class="ch" id="lore">
+    <h2><span>01</span>A Grande Convergência</h2>
+    <p class="lead">Há 77 anos, os muros entre todos os universos caíram ao mesmo tempo. Política, anime, memes, novelas, desenhos e lendas foram jogados no mesmo copo e batidos juntos.</p>
+    <p>Esse evento é chamado de <strong>Grande Convergência</strong>, e o mundo que sobrou se chama <strong>Terra Remix</strong>.</p>
+    <h3>O Liquidificador Cósmico</h3>
+    <p>Ninguém sabe quem ligou o aparelho. No centro do mundo existe uma torre de vidro de 9 km de altura, girando devagar: a <strong>Torre do Liquidificador</strong>. Cada vez que ela acelera, surgem novas fusões. Foi assim que nasceram seres como o Lulonaro, o Bolsolula e o Gokuzilla.</p>
+    <h3>O Selo da Convergência</h3>
+    <p>Toda fusão nasce fraca. A Convergência espalhou o poder de cada ser por milhares de pedaços da realidade. Um Gokuzilla recém-nascido tem o corpo de um kaiju, mas não lembra como soltar um Kamehameha atômico.</p>
+    <div class="call"><b class="t">Ressonância</b>O poder volta por Ressonância: cada treino e cada luta fazem a fusão lembrar quem ela era. Por isso todo personagem começa no nível 1, não importa de onde veio.</div>
+    <h3>O gancho da campanha</h3>
+    <p>A Torre começou a girar mais rápido. Fusões novas estão aparecendo todo dia, e algumas já nascem fortes demais. Ninguém sabe se a Ordem dos Puros está sabotando a Torre ou se o Coletivo Caos está acelerando de propósito. Os personagens chegam à Terra Remix bem no meio dessa crise.</p>
+    <h3>Lugares da Terra Remix</h3>
+    <div class="g2">
+      <div class="bx" style="--c:var(--ye)"><h4>Planalto de Namek · capital</h4><p>Um congresso de 513 cadeiras discute tudo e não decide nada. Sede do governo e das intrigas.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Neo-Tóquio do Sertão · treino</h4><p>Arranha-céus de barro, robôs gigantes e forró. O melhor lugar para treinar.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Mar dos Memes · perigo</h4><p>Oceano onde imagens antigas viram monstros. Quanto mais velho o meme, mais forte a criatura.</p></div>
+      <div class="bx"><h4>Zona Cinzenta · perigo</h4><p>Deserto sem cor onde fusões instáveis se desfazem. Ninguém volta igual de lá.</p></div>
+      <div class="bx"><h4>Torre do Liquidificador · nível 30+</h4><p>O centro do mundo e a origem de todas as fusões. Proibida para quem está abaixo do nível 30.</p></div>
+    </div>
+    <h3>Facções</h3>
+    <table class="t stack"><thead><tr><th>Facção</th><th>O que querem</th><th>Líder conhecido</th></tr></thead><tbody>
+      <tr><td>Ordem dos Puros</td><td>Desfazer todas as fusões e devolver cada ser ao seu universo</td><td>O Original, um ser que se recusou a fundir</td></tr>
+      <tr><td>Coletivo Caos</td><td>Acelerar a Torre e fundir tudo com tudo</td><td>Ninguém sabe; dizem que é uma fusão de 40 seres</td></tr>
+      <tr><td>Guilda dos Mesclados</td><td>Ganhar dinheiro com missões e manter o mundo funcionando</td><td>A Mesa dos Três, um conselho de mercenários</td></tr>
+      <tr><td>Os Neutros</td><td>Viver em paz e ficar longe da política</td><td>Nenhum; votam tudo em assembleia</td></tr>
+    </tbody></table>
+    <p class="muted">O jogador pode entrar em uma facção a partir do nível 5, ou ficar independente.</p>
+  </section>
+
+  <section class="ch" id="criacao">
+    <h2><span>02</span>Criação de personagem</h2>
+    <p class="lead">Qualquer conceito vale: um ser de um universo só, uma fusão de dois, ou uma bagunça de três. O limite não é o tema, é o equilíbrio.</p>
+    <h3>Passo a passo</h3>
+    <ol>
+      <li><strong>Conceito</strong>: quem é o personagem em uma frase. Ex.: "Gokuzilla, um kaiju saiyajin que destrói cidades sem querer quando espirra".</li>
+      <li><strong>Origens</strong>: de quais seres ele veio (1 a 3). Dão ideias de visual, personalidade e poderes.</li>
+      <li><strong>Atributos</strong>: todos começam em 10.</li>
+      <li><strong>Traço de Origem</strong>: uma vantagem passiva por origem, no máximo 2. O mestre aprova.</li>
+      <li><strong>Habilidades iniciais</strong>: 2 habilidades, uma física e uma de Poder.</li>
+      <li><strong>Fraqueza obrigatória</strong>: toda fusão tem um defeito. Sem fraqueza, a ficha não é aprovada.</li>
+      <li><strong>Ficha</strong>: registrar na aba Fichas e rolagens deste site.</li>
+    </ol>
+    <h3>Tipos de ser</h3>
+    <table class="t stack"><thead><tr><th>Tipo</th><th>Origens</th><th>Vantagem</th><th>Custo</th></tr></thead><tbody>
+      <tr><td>Puro</td><td>1</td><td>+2 pontos extras para distribuir</td><td>Sem Traço extra; a Ordem dos Puros tenta recrutá-lo</td></tr>
+      <tr><td>Fusão</td><td>2</td><td>2 Traços de Origem</td><td>Instabilidade em falha crítica</td></tr>
+      <tr><td>Mistureba</td><td>3</td><td>2 Traços + 1 habilidade inicial extra</td><td>Instabilidade em qualquer 1 ou 2 no d20</td></tr>
+    </tbody></table>
+    <div class="call"><b class="t">Instabilidade</b>Quando uma fusão tira 1 natural no d20, uma das personalidades toma o controle até o fim da próxima rodada (role 1d2 para ver qual). O Lulonaro estava negociando uma trégua, a outra metade assume e manda prender todo mundo. O mestre dá <strong>10 XP extra</strong> por uma Instabilidade bem interpretada.</div>
+    <h3>Exemplos prontos</h3>
+    <div class="g2">
+      <div class="bx"><h4>Lulonaro · Fusão</h4><p><span class="k">Discurso Inflamado.</span> +2 em Carisma para convencer multidões.</p><p><span class="k">Eu Não Sabia.</span> 1 vez por luta, ignora um ataque de surpresa.</p><p><span class="k" style="color:var(--mag)">Fraqueza.</span> Não resiste a um palanque: se vê uma multidão, precisa discursar.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Bolsolula · Fusão</h4><p><span class="k">Motociata.</span> +2 em Agilidade quando está em veículo.</p><p><span class="k">Picanha Prometida.</span> Cura 10 HP de um aliado 1 vez por dia.</p><p><span class="k" style="color:var(--mag)">Fraqueza.</span> Discute com a própria sombra: perde a primeira ação de uma luta, 1 vez por dia.</p></div>
+      <div class="bx" style="--c:var(--ye)"><h4>Gokuzilla · Fusão</h4><p><span class="k">Pele de Kaiju.</span> Reduz 2 de todo dano físico.</p><p><span class="k">Fome Saiyajin.</span> Recupera 10 de Energia ao comer.</p><p><span class="k" style="color:var(--mag)">Fraqueza.</span> Gigante demais: não entra em lugares fechados e todos o acertam com +2.</p></div>
+    </div>
+    <h3>Exemplo de habilidade bem feita</h3>
+    <div class="bx" style="--c:var(--ye);max-width:820px"><h4>Kamehameha Radioativo · Gokuzilla · Poder</h4><p>1d20 + mod POD contra a DEF de até 3 alvos em linha. Dano <strong>2d10 + mod POD</strong>. Custa <strong>25 EN</strong>. Depois de usar, o Gokuzilla fica sem reação até o próximo turno.</p></div>
+    <h3>Limites de criação</h3>
+    <div class="g2">
+      <div class="bx"><h4>Sem onipotência</h4><p>Nada de "imortal", "invencível" ou "onipotente". Todo poder tem custo em Energia ou limite de uso.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Poderes destravam</h4><p>Kamehameha, transformações e magias famosas são desbloqueados com nível. No nível 1, só a versão fraca.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Um por vez</h4><p>Um personagem ativo por jogador. O segundo libera quando o primeiro chega ao nível 10.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Mestre aprova</h4><p>Traços e habilidades passam pelo mestre antes de valer na mesa.</p></div>
+    </div>
+  </section>
+
+  <section class="ch" id="atributos">
+    <h2><span>03</span>Atributos</h2>
+    <p class="lead">Todo personagem começa com 10 pontos em cada um dos 6 atributos. Ninguém nasce mais forte: a diferença vem de treino, luta e escolha.</p>
+    <table class="t"><thead><tr><th>Atributo</th><th>Serve para</th></tr></thead><tbody>
+      <tr><td style="color:#ff2e88">FOR · Força</td><td>Dano físico, levantar, quebrar, agarrar</td></tr>
+      <tr><td style="color:#22d3ee">AGI · Agilidade</td><td>Iniciativa, esquiva, precisão, fugir</td></tr>
+      <tr><td style="color:#a3e635">RES · Resistência</td><td>Vida, aguentar golpes, venenos, cansaço</td></tr>
+      <tr><td style="color:#ffd23f">POD · Poder</td><td>Ki, magia, energia, ataques especiais</td></tr>
+      <tr><td style="color:#a78bfa">INT · Inteligência</td><td>Estratégia, investigar, perceber mentiras, tecnologia</td></tr>
+      <tr><td style="color:#fb923c">CAR · Carisma</td><td>Convencer, intimidar, liderar, discursar</td></tr>
+    </tbody></table>
+    <h3>Modificador</h3>
+    <p>Toda rolagem usa o <strong>modificador</strong> do atributo, não o valor inteiro.</p>
+    <div class="call"><div class="fx">MOD = <span>(Atributo − 10) ÷ 2</span></div><p class="muted" style="text-align:center;margin:4px 0 0">arredondado para baixo · 10 → +0 · 14 → +2 · 20 → +5</p></div>
+    <h3>Valores derivados</h3>
+    <table class="t"><thead><tr><th>Valor</th><th>Conta</th><th>No nível 1</th></tr></thead><tbody>
+      <tr><td>Vida (HP)</td><td>50 + RES × 5 (+10 por nível acima do 1)</td><td>100</td></tr>
+      <tr><td>Energia (EN)</td><td>POD × 5</td><td>50</td></tr>
+      <tr><td>Defesa (DEF)</td><td>10 + mod AGI + mod RES</td><td>10</td></tr>
+      <tr><td>Iniciativa</td><td>1d20 + mod AGI</td><td>1d20</td></tr>
+    </tbody></table>
+    <p class="muted">Vida e Energia voltam ao máximo após 8 horas reais de descanso, ou 1 vez por sessão se o mestre permitir.</p>
+    <h3>Teto de atributo</h3>
+    <p>Nenhum atributo pode passar de <strong>10 + (nível × 2)</strong>. No nível 3, o máximo é 16. Quem joga tudo em Força não vira um tanque invencível cedo demais.</p>
+  </section>
+
+  <section class="ch" id="combate">
+    <h2><span>04</span>Combate</h2>
+    <p class="lead">Toda ação arriscada é 1d20 + modificador contra um número alvo. Role pela aba Fichas e rolagens e cole o resultado no Discord junto com a narração.</p>
+    <h3>Ordem da luta</h3>
+    <ol>
+      <li>Todos rolam <strong>Iniciativa</strong> (1d20 + mod AGI). Maior valor age primeiro.</li>
+      <li>Na sua vez, narre a ação em pelo menos 2 linhas e depois role.</li>
+      <li>O alvo pode usar uma <strong>Reação</strong>, se tiver.</li>
+      <li>O mestre (ou o oponente, em PvP) narra o resultado.</li>
+      <li>Prazo para postar: <strong>24 horas</strong>. Passou, o turno vira Defender.</li>
+    </ol>
+    <h3>Ações do turno · 1 ação + 1 reação por turno</h3>
+    <table class="t stack"><thead><tr><th>Ação</th><th>Rolagem</th><th>Dano ou efeito</th><th>Custo</th></tr></thead><tbody>
+      <tr><td>Ataque físico</td><td>1d20 + mod FOR vs DEF</td><td>1d10 + mod FOR</td><td>—</td></tr>
+      <tr><td>Ataque de Poder</td><td>1d20 + mod POD vs DEF</td><td>2d8 + mod POD</td><td>10 EN</td></tr>
+      <tr><td>Habilidade</td><td>Conforme a ficha</td><td>Conforme a ficha</td><td>Na ficha</td></tr>
+      <tr><td>Defender</td><td>—</td><td>+4 DEF até o seu próximo turno</td><td>—</td></tr>
+      <tr><td>Concentrar</td><td>—</td><td>Recupera 15 EN</td><td>—</td></tr>
+      <tr><td>Ação social</td><td>1d20 + mod CAR ou INT vs 10–20</td><td>Intimidar, enganar, fazer hesitar</td><td>—</td></tr>
+    </tbody></table>
+    <h3>Reações</h3>
+    <div class="g2">
+      <div class="bx" style="--c:var(--cy)"><h4>Esquivar</h4><p>1d20 + mod AGI. Se passar o ataque recebido, não sofre dano.</p></div>
+      <div class="bx" style="--c:var(--ye)"><h4>Bloquear</h4><p>Reduz o dano recebido em mod RES + 3.</p></div>
+      <div class="bx"><h4>Contra-atacar</h4><p>Só após esquiva bem-sucedida: Ataque físico com −2.</p></div>
+    </div>
+    <h3>Críticos e falhas</h3>
+    <div class="g2">
+      <div class="bx" style="--c:var(--ye)"><h4 style="color:var(--ye)">20 natural · acerto crítico</h4><p>Dano dobrado.</p></div>
+      <div class="bx"><h4 style="color:var(--bad)">1 natural · falha crítica</h4><p>Algo dá muito errado. Se for fusão, ativa a Instabilidade.</p></div>
+    </div>
+    <h3>Dificuldade dos testes</h3>
+    <table class="t" style="max-width:480px"><thead><tr><th>Dificuldade</th><th>Valor</th></tr></thead><tbody><tr><td>Fácil</td><td>8</td></tr><tr><td>Normal</td><td>12</td></tr><tr><td>Difícil</td><td>16</td></tr><tr><td>Quase impossível</td><td>20</td></tr><tr><td>Lendário</td><td>25</td></tr></tbody></table>
+    <h3>Derrota</h3>
+    <p>Com 0 HP o personagem cai inconsciente. <strong>Não há morte permanente sem o "sim" do jogador.</strong></p>
+    <div class="call"><b class="t">Desfusão Temporária</b>Quem cai fica por 24 horas reais com −2 em todas as rolagens, enquanto as partes da fusão brigam para se juntar de novo.</div>
+  </section>
+
+  <section class="ch" id="progressao">
+    <h2><span>05</span>Progressão</h2>
+    <p class="lead">O personagem sobe juntando XP (Ressonância) em treinos e lutas. O XP zera a cada nível.</p>
+    <div class="call"><div class="fx">XP para o próximo nível = <span>nível atual × 100</span></div><p class="muted" style="text-align:center;margin:4px 0 0">1 → 2: 100 XP · 2 → 3: 200 XP · 9 → 10: 900 XP</p></div>
+    <div class="g2">
+      <div>
+        <h3>Treinos</h3>
+        <p>Post narrado no canal de treinos. Limite: <strong>1 por dia real</strong> por personagem. Escolha o atributo, narre em 5+ linhas, role 1d20 + mod e ganhe o XP.</p>
+        <table class="t"><thead><tr><th>Resultado</th><th>XP</th></tr></thead><tbody>
+          <tr><td>1 a 9</td><td>15</td></tr><tr><td>10 a 15</td><td>25</td></tr><tr><td>16 a 19</td><td>35</td></tr><tr><td>20 natural</td><td>50 + 1 ponto de atributo</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Lutas</h3>
+        <p>Perder também dá XP: apanhar faz a fusão lembrar quem era.</p>
+        <table class="t"><thead><tr><th>Luta</th><th>Vitória</th><th>Derrota</th></tr></thead><tbody>
+          <tr><td>Capanga</td><td>40</td><td>15</td></tr><tr><td>Inimigo normal</td><td>80</td><td>30</td></tr><tr><td>Chefe</td><td>150</td><td>60</td></tr><tr><td>PvP</td><td>100</td><td>40</td></tr><tr><td>Evento</td><td colspan="2">Definido pelo mestre</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="bx" style="--c:var(--cy)"><h4>Maestria</h4><p>A cada 5 treinos no mesmo atributo, ele ganha +1 permanente (respeitando o teto).</p></div>
+      <div class="bx"><h4>Treino em dupla</h4><p>Dois jogadores treinando juntos na mesma cena ganham +10 XP cada.</p></div>
+      <div class="bx" style="--c:var(--ye)"><h4>Bônus</h4><p>+10 a 20 XP por boa narração, ideia criativa ou Instabilidade engraçada.</p></div>
+    </div>
+    <h3>A cada nível</h3>
+    <ul><li><strong>+3 pontos de atributo</strong> para distribuir.</li><li><strong>+10 HP máximo</strong> além do que vem da Resistência.</li><li><strong>Nova habilidade</strong> nos níveis 3, 6, 9, 12 e a cada 3 níveis depois disso.</li></ul>
+    <h3>Patentes e marcos</h3>
+    <div class="ladder">
+      <div class="rung" style="height:40%;background:linear-gradient(180deg,#334155,#1e293b)">NÍV 1–5<b>Fragmento</b>Poderes de origem fracos. Facção no nível 5.</div>
+      <div class="rung" style="height:55%;background:linear-gradient(180deg,#0e7490,#164e63)">NÍV 6–10<b>Mesclado</b>Nível 10: Forma Desperta e segundo personagem.</div>
+      <div class="rung" style="height:70%;background:linear-gradient(180deg,#7e22ce,#4c1d95)">NÍV 11–20<b>Ressonante</b>Nível 15: título próprio. Nível 20: Ultimate.</div>
+      <div class="rung" style="height:85%;background:linear-gradient(180deg,#db2777,#831843)">NÍV 21–30<b>Convergente</b>Nível 25: Forma Desperta II. Nível 30: acesso à Torre.</div>
+      <div class="rung" style="height:100%;background:linear-gradient(180deg,#f59e0b,#b45309);color:#1a1200">NÍV 31+<b>Singularidade</b>Desafia os líderes das facções e muda a lore do servidor.</div>
+    </div>
+    <div class="g2">
+      <div class="bx" style="--c:var(--cy)"><h4>Nível 10 · Forma Desperta</h4><p>A primeira transformação: +3 em 2 atributos por 3 turnos. Custa 30 EN.</p></div>
+      <div class="bx" style="--c:var(--ye)"><h4>Nível 20 · Ultimate</h4><p>Um golpe por luta de 4d12 + mod do atributo principal.</p></div>
+    </div>
+  </section>
+
+  <section class="ch" id="regras">
+    <h2><span>06</span>Regras do servidor</h2>
+    <p class="lead">A zoeira é livre, mas o respeito entre jogadores não é negociável. O mestre tem a palavra final em qualquer dúvida de regra.</p>
+    <h3>Convivência</h3>
+    <div class="g2">
+      <div class="bx" style="--c:var(--cy)"><h4>Sátira liberada</h4><p>Figuras públicas e políticas podem virar personagem e piada.</p></div>
+      <div class="bx"><h4>Jogador não é alvo</h4><p>Nada de atacar a política, religião, aparência ou vida real de outro jogador.</p></div>
+      <div class="bx"><h4>Conteúdo proibido</h4><p>Sexual explícito, discurso de ódio, exposição de pessoas que não são figuras públicas.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Treta fora da cena</h4><p>Briga fora do personagem vai para o privado ou para um moderador.</p></div>
+    </div>
+    <h3>Jogo justo</h3>
+    <div class="g2">
+      <div class="bx"><h4>Sem god-mode</h4><p>Não narre o golpe acertando nem o inimigo morrendo. Narre a tentativa e role.</p></div>
+      <div class="bx"><h4>Sem metagame</h4><p>O personagem só sabe o que viu na cena.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Dado é lei</h4><p>Rolagem apagada ou repetida sem o mestre pedir anula a ação.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>PvP combinado</h4><p>Só com os dois de acordo. Ninguém é obrigado a lutar.</p></div>
+      <div class="bx" style="--c:var(--cy)"><h4>Ficha aprovada</h4><p>Só vale depois de aprovada pelo mestre. Mudou algo? Avise o mestre.</p></div>
+    </div>
+    <h3>Punições</h3>
+    <ol><li>Primeira vez: aviso.</li><li>Segunda vez: perda de 50 XP ou de uma luta.</li><li>Terceira vez: personagem congelado por 7 dias.</li><li>Caso grave: banimento, a critério da moderação.</li></ol>
+    <h3>Canais sugeridos</h3>
+    <table class="t"><thead><tr><th>Canal</th><th>Uso</th></tr></thead><tbody>
+      <tr><td>#regras-e-lore</td><td>Este livro, só leitura</td></tr><tr><td>#fichas</td><td>Link deste site e avisos de ficha nova</td></tr><tr><td>#treinos</td><td>Um treino por dia por personagem</td></tr><tr><td>#arena</td><td>Lutas PvP combinadas</td></tr><tr><td>#missões</td><td>Missões e chefes narrados pelo mestre</td></tr><tr><td>#registro-de-xp</td><td>Quem ganhou quanto e por quê</td></tr><tr><td>#off-topic</td><td>Conversa fora do personagem</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="ch" id="ficha-modelo">
+    <h2><span>★</span>Ficha modelo</h2>
+    <p class="lead">Quem preferir postar a ficha em texto no Discord pode copiar este modelo. Coloque três crases (```) antes e depois para manter o alinhamento.</p>
+    <div class="row" style="margin-bottom:8px"><button class="pri" id="copyModel" type="button">Copiar modelo</button></div>
+    <pre class="cp" id="modelTxt">=== FICHA — MULTIVERSO FUNDIDO ===
+Nome:
+Jogador:
+Tipo: Puro / Fusão / Mistureba
+Origens:
+Conceito (1 frase):
+Facção: Independente
+
+Nível: 1   Patente: Fragmento
+XP: 0 / 100
+
+--- ATRIBUTOS (valor | mod) ---
+FOR: 10 | +0     Treinos: 0/5
+AGI: 10 | +0     Treinos: 0/5
+RES: 10 | +0     Treinos: 0/5
+POD: 10 | +0     Treinos: 0/5
+INT: 10 | +0     Treinos: 0/5
+CAR: 10 | +0     Treinos: 0/5
+Pontos livres: 0
+
+--- STATUS ---
+HP: 100 / 100
+EN: 50 / 50
+DEF: 10
+
+--- TRAÇOS DE ORIGEM ---
+1.
+2.
+
+--- HABILIDADES ---
+1. (física) Nome | efeito | custo
+2. (Poder) Nome | efeito | custo
+
+--- FRAQUEZA ---
+
+--- HISTÓRIA (até 10 linhas) ---
+
+--- REGISTRO ---
+Vitórias: 0   Derrotas: 0</pre>
+  </section>
+</div>
+
+<div class="app" id="fichas">
+  <main id="sheet" aria-live="polite"><div class="card empty"><h2>Carregando fichas…</h2></div></main>
+  <aside>
+    <div class="card tray" id="tray">
+      <svg class="d20" id="die" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="none" stroke="#ff2e88" stroke-width="4"/><polygon points="50,22 76,66 24,66" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="3"/><path d="M50 4 50 22M92 28 76 66M8 28 24 66M50 96 24 66M50 96 76 66M92 72 76 66M8 72 24 66M92 28 50 22M8 28 50 22" stroke="#ffd23f" stroke-width="2" opacity=".7"/></svg>
+      <div class="lbl" id="rLbl">Clique em um atributo ou ação para rolar</div>
+      <div class="big" id="rBig" aria-live="polite">—</div>
+      <div class="det" id="rDet"></div>
+      <div id="rFlag"></div>
+      <div class="vs"><label for="vsDef">DEF do alvo (opcional)</label><input id="vsDef" type="number" inputmode="numeric" min="0" max="60" placeholder="ex.: 13"></div>
+      <button class="copy pri" id="copyBtn" disabled>Copiar para o Discord</button>
+      <textarea id="copyBox" readonly hidden aria-label="Texto para copiar"></textarea>
+    </div>
+    <div class="card">
+      <h3 class="sec">Rolagens da mesa</h3>
+      <ul class="feed" id="feed"><li><span class="w">Nenhuma rolagem ainda.</span></li></ul>
+    </div>
+    <div class="card">
+      <h3 class="sec">Personagens</h3>
+      <label for="rq" class="sr">Buscar personagem</label>
+      <input id="rq" type="search" placeholder="Buscar por nome ou origem" autocomplete="off" style="margin-bottom:10px">
+      <label class="chk" id="pendBox" hidden><input type="checkbox" id="pendOnly"> Só aguardando aprovação (<span id="pendN">0</span>)</label>
+      <div class="roster" id="roster"><span class="muted">Nenhum personagem registrado.</span></div>
+      <button id="xmlAll" class="ghost" hidden style="width:100%;margin-top:10px">Exportar todas as fichas (XML)</button>
+    </div>
+  </aside>
+</div>
+
+<div class="book" id="ranking" hidden>
+  <div class="rk-head">
+    <div>
+      <h2 class="disp rk-title">Top 100 · os mais poderosos</h2>
+      <p class="muted" style="margin:6px 0 0;max-width:70ch">Ordem: nível, depois XP, depois a soma dos atributos. Entram só fichas aprovadas pelo mestre.</p>
+    </div>
+  </div>
+  <div class="podium" id="podium"></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="scroll"><table class="t rk" id="rkTable"><thead><tr><th>#</th><th>Personagem</th><th>Patente</th><th>Nível</th><th>XP</th><th>Poder</th><th>V/D</th></tr></thead><tbody id="rkBody"></tbody></table></div>
+  </div>
+</div>
+
+<div class="rbar" id="rbar" hidden>
+  <button class="rb-go" id="rbGo" aria-label="Ver detalhes da rolagem"><span id="rbT"></span><span id="rbF"></span></button>
+  <b id="rbN"></b>
+  <button class="pri" id="rbCopy">Copiar</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <form class="card" id="form" novalidate>
+    <h2 class="disp" id="mTitle" style="font-size:36px;margin-bottom:14px">Nova ficha</h2>
+    <p class="warn" id="fNote" hidden>Esta ficha está aprovada. Se você mudar nome, tipo, origens, traços, habilidades ou fraqueza, ela volta para aprovação do mestre.</p>
+    <div class="fg">
+      <div><label for="f-nome">Nome *</label><input id="f-nome" required maxlength="60" placeholder="Gokuzilla"></div>
+      <div><label for="f-tipo">Tipo</label><select id="f-tipo"><option>Fusão</option><option>Puro</option><option>Mistureba</option></select></div>
+      <div><label for="f-origens">Origens</label><input id="f-origens" maxlength="120" placeholder="Goku + Godzilla"></div>
+      <div><label for="f-faccao">Facção</label><select id="f-faccao"><option>Independente</option><option>Ordem dos Puros</option><option>Coletivo Caos</option><option>Guilda dos Mesclados</option><option>Os Neutros</option></select></div>
+      <div class="full"><label for="f-conceito">Conceito (1 frase)</label><input id="f-conceito" maxlength="200" placeholder="Um kaiju saiyajin que destrói cidades quando espirra"></div>
+      <div class="full"><label for="f-tracos">Traços de origem (até 2)</label><textarea id="f-tracos" maxlength="600" placeholder="Pele de Kaiju: reduz 2 de todo dano físico&#10;Fome Saiyajin: recupera 10 EN ao comer"></textarea></div>
+      <div class="full"><label for="f-habs">Habilidades: uma por linha</label><textarea id="f-habs" maxlength="1200" placeholder="Rabo Sísmico (física): 1d10+FOR em área, 10 EN&#10;Kamehameha Radioativo (Poder): 2d10+POD, 25 EN"></textarea><p class="hint">Escreva os dados (ex.: 2d10+POD) e o custo (ex.: 25 EN) que a habilidade vira um botão de usar.</p></div>
+      <div class="full"><label for="f-fraq">Fraqueza obrigatória *</label><input id="f-fraq" required maxlength="300" placeholder="Gigante demais: todos o acertam com +2"></div>
+      <div class="full"><label for="f-hist">História (até 10 linhas)</label><textarea id="f-hist" maxlength="1500"></textarea></div>
+    </div>
+    <p class="warn" id="fErr" role="alert" hidden></p>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button type="button" class="ghost danger" id="fDel" hidden>Apagar ficha</button>
+      <button type="button" id="fCancel">Cancelar</button>
+      <button type="submit" class="pri">Salvar ficha</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="undoBtn" hidden>Desfazer</button></div>
+
+<template id="blender"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="bg-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd23f" stop-opacity=".9"/><stop offset=".35" stop-color="#ff2e88" stop-opacity=".5"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient><clipPath id="bg-jar"><path d="M138 92 H262 L246 262 H154 Z"/></clipPath></defs><circle cx="200" cy="200" r="190" fill="url(#bg-glow)" opacity=".5"/><g fill="none" stroke-width="2.4" opacity=".8"><ellipse cx="200" cy="200" rx="185" ry="60" stroke="#22d3ee" transform="rotate(-20 200 200)"/><ellipse cx="200" cy="200" rx="175" ry="48" stroke="#ff2e88" transform="rotate(25 200 200)"/><ellipse cx="200" cy="200" rx="165" ry="36" stroke="#ffd23f" transform="rotate(70 200 200)" stroke-dasharray="6 7"/></g><rect x="128" y="76" width="144" height="18" rx="5" fill="#ff2e88"/><rect x="186" y="62" width="28" height="16" rx="4" fill="#ffd23f"/><path d="M138 92 H262 L246 262 H154 Z" fill="rgba(34,211,238,.2)" stroke="#ece9ff" stroke-width="3"/><g clip-path="url(#bg-jar)"><path d="M120 150 C170 120 230 185 280 150 L280 290 L120 290 Z" fill="#ff2e88" opacity=".55"/><path d="M120 185 C170 160 230 220 280 185 L280 290 L120 290 Z" fill="#22d3ee" opacity=".5"/><path d="M120 222 C170 205 230 245 280 222 L280 290 L120 290 Z" fill="#ffd23f" opacity=".55"/></g><path d="M166 250 L200 244 L234 250 L200 256 Z" fill="#ece9ff"/><circle cx="200" cy="250" r="5" fill="#ffd23f"/><path d="M146 262 H254 L268 318 H132 Z" fill="#1f1a3d" stroke="#ece9ff" stroke-width="3"/><circle cx="176" cy="292" r="7" fill="#22d3ee"/><circle cx="200" cy="292" r="7" fill="#ff2e88"/><circle cx="224" cy="292" r="7" fill="#ffd23f"/></svg></template>
+
+<script src="app.js" defer></script>
+</body>
+</html>
